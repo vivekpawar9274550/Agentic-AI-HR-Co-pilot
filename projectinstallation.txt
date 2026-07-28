@@ -1,0 +1,65 @@
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+
+Get-Process python -ErrorAction SilentlyContinue
+
+pip uninstall -y torch
+pip cache purge
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+
+db
+
+# enable local_infile for the CSV load, run each bootstrap script:
+mysql --local-infile=1 -u root -p < scripts\bootstrap_local_mysql.sql
+mysql -u root -p < scripts\bootstrap_app_mysql.sql
+mysql -u root -p < scripts\bootstrap_hr_admin_mysql.sql
+
+cmd /c "mysql --local-infile=1 -u root -p < scripts\bootstrap_local_mysql.sql"
+
+
+Get-Service | Where-Object { $_.Name -like "*mysql*" }
+
+Status   Name               DisplayName
+------   ----               -----------
+Stopped  MYSQL80            MYSQL80
+
+
+#first start mysql server
+(venv) PS D:\Orbis_HR> Start-Service MySQL80
+
+
+
+cmd /c "mysql --local-infile=1 -u root -p < scripts\bootstrap_local_mysql.sql"
+
+
+cmd /c "mysql -u root -p < scripts\bootstrap_app_mysql.sql"
+
+
+cmd /c "mysql -u root -p < scripts\bootstrap_hr_admin_mysql.sql"
+
+
+
+python -m rag_engine.maintenance
+
+cd Frontend
+npm install
+cd ..
+
+
+uvicorn app.main:app --reload --port 8000
+
+---
+Get-Service | Where-Object { $_.Name -like "*mysql*" }
+
+mysql -u root -p
+
+cmd /c "mysql --local-infile=1 -u root -p < scripts\bootstrap_local_mysql.sql"
+cmd /c "mysql -u root -p < scripts\bootstrap_app_mysql.sql"
+cmd /c "mysql -u root -p < scripts\bootstrap_hr_admin_mysql.sql"
+
+
+
+
+
+

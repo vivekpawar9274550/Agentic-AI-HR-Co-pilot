@@ -1,0 +1,27 @@
+# Secrets / environment
+.env
+.env.*
+
+# Scripts: commit only the .sql bootstraps; keep the .py/.sh helpers out
+scripts/*.py
+scripts/*.sh
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+env/
+
+# Node / frontend
+node_modules/
+Frontend/node_modules/
+Frontend/dist/
+dist/
+
+# Vector store — regenerate with: python -m rag_engine.maintenance
+data/
+
+# Misc
+*.log
+.DS_Store
+Orbis_HR_Compliance_Copilot_Presentation.pptx
